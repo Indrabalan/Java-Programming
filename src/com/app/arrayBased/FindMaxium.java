@@ -23,6 +23,11 @@ public class FindMaxium {
 		System.out.println(stats.getMax());
 		
 		System.out.println(stats.getMin());
+		
+		
+		double avg = Arrays.stream(num).average().orElse(0.0);
+		
+		System.out.println(avg);
 	}
 
 }
