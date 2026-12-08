@@ -1,6 +1,7 @@
 package com.app.Calibo;
 
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collector;
@@ -89,6 +90,35 @@ public class EmployeeTest {
 				.collect(Collectors.toMap(Employee::getId, n -> n, (a, b) -> a));
 
 		System.out.println(map3);
+		
+		
+		// keep the Last Records 
+		
+		
+		Map<Integer, Employee> map4 = employees.stream().collect(Collectors.toMap(Employee::getId,n->n, (a,b)->b));
+		
+		
+		System.out.println(map4);
+		
+		
+		//Keep the highest-paid record for each ID
+		
+		
+		Map<Integer,Employee> map5 =  employees.stream().max(Comparator.comparing(Employee::getSalary));
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 	}
 
 }
